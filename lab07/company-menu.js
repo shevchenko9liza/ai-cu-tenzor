@@ -37,3 +37,14 @@ document.addEventListener("click", event => {
     setMenuOpen(false);
   }
 });
+
+function openIndustryCase(hash) {
+  const section = document.getElementById(hash.slice(1));
+  if (section?.matches("details.industry-case")) section.open = true;
+}
+
+document.querySelectorAll(".service a[href^='#case-']").forEach(link => {
+  link.addEventListener("click", () => openIndustryCase(link.hash));
+});
+window.addEventListener("hashchange", () => openIndustryCase(location.hash));
+openIndustryCase(location.hash);

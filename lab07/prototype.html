@@ -1781,6 +1781,7 @@ document.addEventListener('keydown', (event) => {
 
 function notify(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4500);}
 const mainSections = new Set(['overview', 'tasks', 'journal', 'scheme', 'about']);
+const pumpDetailRoutes = new Set(['pn01-analysis', 'pn01-forecast', 'pn01-bearing']);
 function go(screen, top = 0) {
   if (screen === 'rounds') {
     if (location.hash === '#rounds') showScreen('rounds', top);
@@ -1788,7 +1789,7 @@ function go(screen, top = 0) {
     return;
   }
   const route = location.hash.slice(1);
-  if (route.startsWith('rounds') || route === 'pn01-analysis' || mainSections.has(route)) {
+  if (route.startsWith('rounds') || pumpDetailRoutes.has(route) || mainSections.has(route)) {
     const next = mainSections.has(screen) ? '#' + screen : location.href.split('#')[0];
     if (next !== location.hash) window.history.pushState(null, '', next);
   }
@@ -2379,16 +2380,32 @@ function applyWorkspaceLocation(moveFocus) {
   if (route === 'rounds' || route === 'rounds/n11' || route === 'rounds/n12') {
     S.roundPump = route.split('/')[1] || null;
     screen = 'rounds';
-  } else if (route === 'pn01-analysis') {
+  } else if (route === 'pn01-bearing') {
+    S.asset = 'ПН-01';
+    S.part = 'bearing';
+    S.section = true;
+    screen = 'model';
+  } else if (route === 'pn01-analysis' || route === 'pn01-forecast') {
     S.asset = 'ПН-01';
     S.tab = 'analysis';
     screen = 'asset';
+    if (route === 'pn01-forecast') workspaceDisclosures.add('signal-calculations');
   } else if (!route || mainSections.has(route)) {
     screen = route || 'overview';
   } else {
     return false;
   }
-  if (moveFocus) showScreen(screen);
+  if (route === 'pn01-forecast') {
+    setWorkspaceMenu(false);
+    S.screen = screen;
+    render();
+    const card = main.querySelector('#signal-calculations .horizon-card');
+    card.insertAdjacentHTML('afterbegin', '<nav class="model-links small" aria-label="Навигация по примеру"><a href="#pn01-analysis">К разбору ПН‑01</a><a href="index.html">На сайт Тензора</a></nav>');
+    const heading = card.querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
+    card.scrollIntoView({block: 'start', behavior: 'instant'});
+  } else if (moveFocus) showScreen(screen);
   else {
     S.screen = screen;
     render();
