@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Тензор — какой агрегат проверить первым?</title>
+  <meta name="description" content="«Тензор» помогает механику выбрать насос для проверки перед обходом. Сравните два предупреждения в демо или обсудите пилот на архиве вашего предприятия.">
+  <link rel="canonical" href="https://shevchenko9liza.github.io/ai-cu-tenzor/lab07/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Тензор">
+  <meta property="og:title" content="Какой агрегат проверить первым? — Тензор">
+  <meta property="og:description" content="Два насоса, два предупреждения. Сравните вибрацию за смену и выберите, с какого насоса начать обход.">
+  <meta property="og:url" content="https://shevchenko9liza.github.io/ai-cu-tenzor/lab07/">
+  <meta property="og:image" content="https://shevchenko9liza.github.io/ai-cu-tenzor/lab07/assets/social-preview.jpg">
+  <meta property="og:image:alt" content="Тензор. Рабочий пример диагностики насосного оборудования перед обходом.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/tenzor-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="workstation/rounds.css">
+  <link rel="stylesheet" href="company.css">
+  <script src="workstation/rounds.js" defer></script>
+  <script src="company-menu.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К основному содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Тензор — на главную">
+        <img src="assets/tenzor-logo.svg" width="147" height="45" alt="">
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Меню <span class="menu-icon" aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Разделы сайта">
+        <a href="#example">Пример работы</a>
+        <a href="#about">О компании</a>
+        <a href="#pilot">Пилот</a>
+        <a href="#questions">Вопросы</a>
+        <a class="nav-contact" href="mailto:tensor.00@mail.ru?subject=%D0%9F%D0%B8%D0%BB%D0%BE%D1%82%20%C2%AB%D0%A2%D0%B5%D0%BD%D0%B7%D0%BE%D1%80%D0%B0%C2%BB%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B5%D0%BC%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8">Обсудить пилот <span class="arrow diagonal" aria-hidden="true"></span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <figure class="hero-figure">
+        <img class="hero-picture" src="assets/rounds-pumps.webp" width="1536" height="1024" fetchpriority="high" alt="Насосный агрегат с электродвигателем в светлом машинном зале. Иллюстрация.">
+      </figure>
+      <div class="hero-copy">
+        <p class="section-label"><span class="label-mark" aria-hidden="true"></span>Диагностика промышленного оборудования</p>
+        <h1 id="hero-title"><span>Какой агрегат</span> <span>проверить первым?</span></h1>
+        <p class="hero-intro">Перед обходом пришли предупреждения по двум насосам. У Н‑11 вибрация вернулась к обычному уровню, у Н‑12 продолжает расти. «Тензор» предлагает начать обход с Н‑12.</p>
+        <div class="hero-action">
+          <a class="button primary" href="prototype.html#rounds">Посмотреть демо <span class="arrow" aria-hidden="true"></span></a>
+          <span class="action-note">Учебный пример · без регистрации</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section case-section" id="example" aria-labelledby="case-title">
+      <div class="case-copy">
+        <p class="section-label"><span class="label-mark" aria-hidden="true"></span>Пример из демо</p>
+        <h2 id="case-title">Два предупреждения за одну смену</h2>
+        <p class="section-body">В 07:00 у обоих насосов выросла вибрация. К 10:00 на графике видно, у какого агрегата отклонение сохранилось.</p>
+        <dl class="reading-list">
+          <div><dt>Н‑11 <span>Вернулся в диапазон</span></dt><dd>2,4 <small>мм/с</small></dd></div>
+          <div><dt>Н‑12 <span>Рост продолжается</span></dt><dd>4,4 <small>мм/с</small></dd></div>
+        </dl>
+        <a class="text-link" href="prototype.html#rounds/n12">Открыть карточку Н‑12 <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-title"><h3>Вибрация опоры</h3><span>06:00 – 10:00</span></div>
+        <div data-round-preview></div>
+        <noscript><p>Н‑11 прошёл пик 3,8 мм/с в 07:00 и вернулся к 2,4. Показания Н‑12 выросли с 2,4 до 4,4 мм/с за четыре часа.</p></noscript>
+        <p class="chart-note">Обычный диапазон при сопоставимой нагрузке — <strong>2,0–2,8&nbsp;мм/с.</strong> Показания в примере учебные.</p>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-pair">
+          <div><p class="section-label"><span class="label-mark" aria-hidden="true"></span>О компании</p>
+            <h2 id="about-title">Инженерная команда «Тензор»</h2></div>
+          <p class="section-intro">Мы разрабатываем инструменты диагностики для служб эксплуатации. Собираем в одной карточке то, что механику приходится искать по отдельности: график датчика, схему узла и историю проверок.</p>
+        </div>
+        <div class="about-detail">
+          <figure class="equipment">
+            <img src="assets/pump-hero.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Насос и электродвигатель на общей раме в машинном зале. Иллюстрация.">
+          </figure>
+          <div class="casefile">
+            <p class="casefile-label">Питательный насос ПН‑01 · отдельный пример</p>
+            <h3>От сигнала датчика до задания на проверку</h3>
+            <ol class="case-list">
+              <li><strong>Сопоставить показания</strong><span>Виброскорость выросла до 4,4 мм/с, температура опоры — до 74 °C. В карточке видны подача и обороты за тот же период.</span></li>
+              <li><strong>Найти узел на схеме</strong><span>Откройте подшипниковую опору и посмотрите, к какой части насоса относятся измерения.</span></li>
+              <li><strong>Передать задание</strong><span>Запишите основание для проверки, укажите ответственного и срок. Готовое задание можно скачать.</span></li>
+            </ol>
+            <a class="text-link" href="prototype.html#pn01-analysis">Разобрать пример ПН‑01 <span class="arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section pilot" id="pilot" aria-labelledby="pilot-title">
+      <div class="section-pair">
+        <div><p class="section-label"><span class="label-mark" aria-hidden="true"></span>Пилот на предприятии</p>
+          <h2 id="pilot-title">Начнём с одного агрегата</h2></div>
+        <p class="section-intro">Возьмём знакомый вашей службе случай и проверим по архиву, когда появилось отклонение и помогла бы подсказка инженеру. Критерий успеха согласуем до начала разбора.</p>
+      </div>
+      <ol class="pilot-steps">
+        <li><h3>Выбираем эпизод</h3><p>Вы называете агрегат и описываете, что заметила смена. Вместе определяем период, нужные датчики и где взять записи об осмотре.</p></li>
+        <li><h3>Сверяем с журналом</h3><p>Сопоставляем тренды при близкой нагрузке с тем, что инженер обнаружил на месте. Разбираем пропущенные события и лишние предупреждения.</p></li>
+        <li><h3>Передаём разбор</h3><p>Вы получаете график с отметками событий и перечень расхождений. По ним вместе решаем, стоит ли расширять пилот на другие агрегаты.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap section questions" id="questions" aria-labelledby="questions-title">
+      <div><h2 id="questions-title">Вопросы о пилоте</h2></div>
+      <div class="faq-list">
+        <details open><summary>Что подготовить к первой встрече?</summary><p>Достаточно назвать тип агрегата и вспомнить один случай, когда было трудно решить, что проверить. Если есть история измерений или запись об обходе, упомяните её в письме. Формат и способ передачи данных согласуем на встрече.</p></details>
+        <details><summary>Нужно ли подключаться к системе предприятия?</summary><p>Для первого разбора подойдёт согласованная выгрузка с отметками времени, единицами измерения и данными о режиме работы. Подключение к действующей системе обсуждаем после проверки на архиве.</p></details>
+        <details><summary>Показывает ли график, когда насос выйдет из строя?</summary><p>График показывает, как менялся сигнал. В подробном демо можно продолжить тренд до выбранной границы. Такая оценка зависит от режима и выбранной границы. Причину отклонения инженер проверяет по измерениям и осмотру.</p></details>
+        <details><summary>Откуда взяты цифры в демо?</summary><p>Мы составили два учебных примера, чтобы вы могли пройти их без доступа к станции. Диапазон 2,0–2,8 мм/с задан для этих примеров. На пилоте ориентиры сверяем с историей и документацией вашего агрегата.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Разберём ваш случай?</h2>
+        <p>Напишите, какой агрегат вас беспокоит и что заметила смена. С этого можно начать разговор о пилоте.</p>
+      </div>
+      <div class="contact-action">
+        <a class="button inverse" href="mailto:tensor.00@mail.ru?subject=%D0%9F%D0%B8%D0%BB%D0%BE%D1%82%20%C2%AB%D0%A2%D0%B5%D0%BD%D0%B7%D0%BE%D1%80%D0%B0%C2%BB%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%88%D0%B5%D0%BC%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8">Обсудить пилот <span class="arrow diagonal" aria-hidden="true"></span></a>
+        <a class="contact-email" href="mailto:tensor.00@mail.ru">tensor.00@mail.ru</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer-inner">
+    <a class="wordmark" href="#top" aria-label="Тензор — в начало страницы"><img src="assets/tenzor-logo.svg" width="105" height="32" alt=""></a>
+    <a class="footer-top" href="#top">Наверх <span class="arrow up" aria-hidden="true"></span></a>
+  </footer>
+</body>
+</html>
