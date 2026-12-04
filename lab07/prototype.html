@@ -1207,6 +1207,44 @@ td { border-top: 1px solid var(--border); }
   .detail-row { grid-template-columns: 1fr; gap: .2rem; }
   .search { font-size: 1rem; }
 }
+@media (min-width: 80rem) {
+  body { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); align-items: start; }
+  .workspace-header { position: sticky; top: 0; height: 100dvh; overflow-y: auto; border: 0; border-right: 1px solid var(--border); background: #f7f8fa; }
+  .workspace-bar { display: flex; flex-direction: column; align-items: stretch; width: auto; min-height: 100%; padding: 1.5rem 1rem; }
+  .workspace-home { align-self: flex-start; margin: 0 .5rem 2rem; }
+  #navigation { display: grid; align-content: start; gap: .25rem; }
+  #navigation .nav-item { width: 100%; justify-content: flex-start; padding-inline: .75rem; }
+  #navigation .nav-item .count { margin-left: auto; }
+  .workspace-context { justify-content: flex-start; margin: auto .5rem 0; padding-top: 2rem; }
+}
+
+/* The gas analyser and soft sensor share the engineering workspace. */
+.process-brief { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.1rem 0; margin-bottom: var(--rc-space); border-block: 1px solid var(--border); }
+.process-brief h2 { font-size: 1.2rem; }
+.process-brief .btn { flex: 0 0 auto; }
+.process-brief p:not(.rc-tag) { margin-top: .3rem; max-width: 76ch; color: var(--muted); }
+.process-brief .rc-tag, .process-case .rc-tag { color: var(--muted); font-size: .8125rem; font-weight: 580; margin: 0 0 .45rem; }
+.process-periods { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); margin: 1.5rem 0; border-top: 1px solid var(--border); }
+.process-periods a { display: grid; align-content: start; gap: .25rem; min-height: 3rem; color: var(--ink); text-decoration: none; padding: .7rem .6rem; border-bottom: 2px solid var(--border); }
+.process-periods a strong { font-variant-numeric: tabular-nums; }
+.process-periods a span { font-size: .8125rem; color: var(--muted); line-height: 1.35; }
+.process-periods a[aria-current] { border-color: var(--blue); background: #eef4fa; }
+.process-periods a:hover { background: var(--pale); }
+.process-readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1rem; margin-block: 1.3rem; }
+.process-readings > div { min-width: 0; }
+.process-readings dt { font-size: .93rem; color: var(--muted); }
+.process-readings dd { font-size: clamp(1.35rem, 2vw, 2.1rem); line-height: 1.3; font-weight: 600; margin: .22rem 0; font-variant-numeric: tabular-nums; }
+.process-readings dd small, .process-readings .process-caption { font-size: .8rem; font-weight: 450; color: var(--muted); line-height: 1.4; }
+.process-case .rc-table { margin: 1rem 0; }
+.process-case .rc-check-form { margin-top: .75rem; }
+@media (max-width: 46rem) {
+  .process-brief { display: grid; }
+  .process-brief .btn { justify-self: start; }
+  .rc-layout:has(.rc-advice) { grid-template-areas: "reaction" "measurements"; }
+  .rc-layout:has(.rc-advice) > .rc-advice { grid-area: reaction; }
+  .rc-layout:has(.rc-advice) > .rc-panel { grid-area: measurements; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -1301,6 +1339,42 @@ td { border-top: 1px solid var(--border); }
 .rc-note h3 { font-size: 1.05rem; }
 .rc-other { margin-block: var(--rc-space) .5rem; padding-block-start: 1.15rem; border-top: 1px solid #d8e0e7; }
 .rc-other > span { max-width: 52ch; }
+.rc-briefs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--rc-space);
+  margin-bottom: var(--rc-space);
+}
+.rc-brief { padding: clamp(1rem, 2vw, 1.75rem); border: 1px solid var(--border); border-radius: var(--radius); }
+.rc-lead { border-inline-start: .25rem solid var(--orange-line); }
+.rc-lead[data-priority="4"] { border-inline-start-color: var(--border-strong); }
+.rc-brief .rc-tag { margin: 0 0 .5rem; color: var(--muted); font-size: .8125rem; font-weight: 600; }
+.rc-lead:not([data-priority="4"]) .rc-tag { color: var(--orange); }
+.rc-brief h2 { font-size: clamp(1.3rem, 2.2vw, 1.875rem); }
+.rc-brief h2 + p { color: var(--muted); margin-top: .5rem; }
+.rc-brief h3 { margin-top: 1rem; }
+.rc-brief .rc-instruction { margin-top: .25rem; }
+.rc-brief .btn { margin-top: 1rem; }
+.rc-station { background: var(--pale); }
+.rc-advice p, .rc-brief p { max-width: 66ch; }
+.rc-advice .rc-owner { color: var(--ink); }
+.rc-check { border-top: 1px solid var(--border); margin-top: 1.25rem; padding-top: .75rem; }
+.rc-check summary { color: var(--blue-hover); font-weight: 600; cursor: pointer; }
+.rc-check-form { display: grid; gap: .75rem; margin-block: 1rem; }
+.rc-check-form label { display: grid; gap: .25rem; color: var(--ink); }
+.rc-check-form label small { display: contents; }
+.rc-check-form :is(input, select) { width: 100%; min-width: 0; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--border-strong); border-radius: .375rem; background: var(--paper); color: var(--ink); }
+.rc-check-form :disabled { background: var(--pale); }
+.rc-check-form .btn { justify-self: start; }
+.rc-hint { color: var(--muted); font-size: .8125rem; }
+.rc-recorded { font-weight: 600; color: var(--ink); }
+.rc-check-form label:has(small) { display: block; }
+.rc-check-form label:has(small) input { display: block; margin-top: .25rem; }
+@media (max-width: 46rem) {
+  .rc-briefs { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
 @media (min-width: 701px) and (max-width: 62rem) {
   #navigation .nav-item { padding-inline: .4rem; }
   #navigation .nav-item svg { display: none; }
@@ -1321,12 +1395,12 @@ td { border-top: 1px solid var(--border); }
   <a class="sr-only" href="#main">Перейти к содержимому</a>
   <header class="workspace-header">
     <div class="workspace-bar">
-      <button type="button" class="workspace-home" data-action="nav" data-to="overview" aria-label="Тензор — к сводке оборудования">
+      <button type="button" class="workspace-home" data-action="nav" data-to="rounds" aria-label="Тензор — к сводке перед обходом">
         <img class="workspace-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE3NCA0ODcgOTAyIDI3NyIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRlbnpvci10aXRsZSI+CiAgPHRpdGxlIGlkPSJ0ZW56b3ItdGl0bGUiPtCi0LXQvdC30L7RgDwvdGl0bGU+CiAgPGcgZmlsbD0iIzIwMjAyMCI+CiAgICA8cGF0aCBkPSJNMTg1LjggNTQ4SDMxNC44VjU3NS42SDI2NS4yVjcwMi44SDIzNC44VjU3NS42SDE4NS44WiIvPgogICAgPHBhdGggZD0iTTMzNy43IDU0OEg0NDRWNTc1LjZIMzY4LjJWNjEwLjFINDM3LjdWNjM3LjFIMzY4LjJWNjc1LjRINDQ1LjhWNzAyLjhIMzM3LjdaIi8+CiAgICA8cGF0aCBkPSJNNDc0LjMgNTQ4SDUwNVY2MTAuMUg1NzQuOFY1NDhINjA1LjFWNzAyLjhINTc0LjhWNjM3LjFINTA1VjcwMi44SDQ3NC4zWiIvPgogICAgPHBhdGggZD0iTTYzMC4xIDU3NC4xQzY0My4xIDU1NiA2NjIgNTQ1LjcgNjgzLjEgNTQ1LjdDNzEyLjUgNTQ1LjcgNzMzLjIgNTYyLjIgNzMzLjIgNTg2LjNDNzMzLjIgNjAyIDcyNC43IDYxNSA3MTAuMSA2MjEuMUM3MjcuOCA2MjcuNSA3MzguMiA2NDEgNzM4LjIgNjU4LjJDNzM4LjIgNjg0LjQgNzE2LjQgNzA1IDY4Mi44IDcwNUM2NTcgNzA1IDYzNy43IDY5My43IDYyNS4yIDY3NEw2NDguNyA2NTYuN0M2NTYuOCA2NjkuOCA2NjcuNiA2NzcuOSA2ODIuMyA2NzcuOUM2OTguNyA2NzcuOSA3MDcuNyA2NjkgNzA3LjcgNjU2LjZDNzA3LjcgNjQ0IDY5Ny44IDYzNiA2ODAuNCA2MzZINjY0LjRWNjEwSDY3Ny41QzY5Mi45IDYxMCA3MDMuNCA2MDIuNSA3MDMuNCA1OTAuMUM3MDMuNCA1NzkuNCA2OTUuOSA1NzIuNCA2ODIuNSA1NzIuNEM2NzAuMyA1NzIuNCA2NjAuMSA1NzkuMSA2NTEuOCA1OTAuNloiLz4KICAgIDxwYXRoIGQ9Ik04MDYuNiA1NDcuNEg3OTguN0M3NzIuMiA1NDcuNCA3NTUgNTYzLjUgNzU1IDU4OS40VjY2Mi43Qzc1NSA2ODguOSA3NzEuNiA3MDQuNSA3OTguNyA3MDQuNUg4MDYuNlY2ODUuMkg4MDEuNEM3OTEgNjg1LjIgNzg1IDY3Ny45IDc4NSA2NjVWNTg2LjVDNzg1IDU3My41IDc5MS4xIDU2Ni41IDgwMS40IDU2Ni41SDgwNi42WiIvPgogICAgPHBhdGggZD0iTTg2NSA1NDcuNEg4NzMuNUM5MDAuMSA1NDcuNCA5MTcuMiA1NjMuNSA5MTcuMiA1ODkuNlY2NjIuNUM5MTcuMiA2ODguOCA5MDAuMSA3MDQuNSA4NzMuNSA3MDQuNUg4NjVWNjg1LjJIODcwLjZDODgwLjYgNjg1LjIgODg2LjUgNjc3LjggODg2LjUgNjY1VjU4Ni42Qzg4Ni41IDU3My40IDg4MC42IDU2Ni41IDg3MC42IDU2Ni41SDg2NVoiLz4KICAgIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTkzOC44IDU0OEgxMDA3LjFDMTA0MC4zIDU0OCAxMDYzLjMgNTY3LjUgMTA2My4zIDU5OC40QzEwNjMuMyA2MjguNyAxMDQxLjEgNjQ4LjQgMTAwNy4xIDY0OC40SDk3MC4yVjcwMi44SDkzOC44Wk05NzAuMiA1NzUuNVY2MjAuOEgxMDA1LjJDMTAyMS43IDYyMC44IDEwMzIuMSA2MTIuMyAxMDMyLjEgNTk4LjVDMTAzMi4xIDU4NC4zIDEwMjEuNyA1NzUuNSAxMDA1LjIgNTc1LjVaIi8+CiAgICA8cGF0aCBkPSJNOTA3LjUgNDk5LjFIOTE3LjFMOTEyLjEgNTIxLjFDOTExLjIgNTI0LjYgOTEyLjQgNTI1LjggOTE1IDUyNS44QzkxOC4xIDUyNS44IDkyMS4zIDUyMy40IDkyMi41IDUxOS41TDkyNy40IDQ5OS4xSDkzN0w5MzEuNSA1MjEuNkM5MzAuOCA1MjQuNSA5MzEuMSA1MjUuNyA5MzMgNTI1LjdDOTM0LjQgNTI1LjcgOTM1LjUgNTI1LjEgOTM2LjUgNTI0LjZWNTMwQzkzNC4xIDUzMS43IDkzMS45IDUzMi40IDkyOS4xIDUzMi40QzkyNS42IDUzMi40IDkyMy41IDUzMC41IDkyMy4yIDUyNy4xQzkyMC4xIDUzMC43IDkxNi4zIDUzMi42IDkxMi44IDUzMi42QzkxMC44IDUzMi42IDkwOS40IDUzMS45IDkwOC4zIDUzMC43TDkwNS41IDU0NC45SDg5Ni41WiIvPgogICAgPHBhdGggZD0iTTg4OS41IDcxNi44SDg5OC43TDkwMC4xIDc0Mi41QzkwNi4zIDczNC40IDkwOS44IDcyNi4zIDkxMS44IDcxNi44SDkyMC42QzkxOC41IDczMC41IDkxMC4xIDc0Mi42IDkwMS4yIDc1MS44SDg5Mi42WiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjNzQ3NDczIj4KICAgIDxwYXRoIGQ9Ik04MDQuOSA1OTQuMUg4MjUuM1Y2MTUuNkg4MDQuOVoiLz4KICAgIDxwYXRoIGQ9Ik04NDYgNTk0LjFIODY2LjVWNjE1LjZIODQ2WiIvPgogICAgPHBhdGggZD0iTTg0NiA2MzYuMUg4NjYuNVY2NTcuNEg4NDZaIi8+CiAgPC9nPgogIDxwYXRoIGZpbGw9IiM0ODQ3NDYiIGQ9Ik04MDQuOSA2MzYuMUg4MjUuM1Y2NTcuNEg4MDQuOVoiLz4KPC9zdmc+Cg==" alt="Тензор" width="124" height="38">
       </button>
       <button type="button" class="workspace-menu-toggle" id="workspace-menu-toggle" aria-controls="navigation" aria-expanded="false">Меню</button>
       <nav aria-label="Основная навигация" id="navigation"></nav>
-      <span class="workspace-context">Учебная ТЭС</span>
+      <span class="workspace-context">Учебная смена</span>
     </div>
   </header>
   <main id="main" class="content" tabindex="-1"></main>
@@ -1607,7 +1681,7 @@ function workspaceAnalysis() {
       readings: [2.4, 3.0, 3.5, 4.0, 4.4],
       observation: 'Вибрация растёт с каждым замером',
       detail: 'В 07:00 виброскорость вышла за обычный диапазон. Каждый из трёх следующих замеров оказался выше предыдущего. К 10:00 значение достигло 4,4 мм/с.',
-      next: 'Начните обход с Н‑12. Сверьте режим работы с журналом и подтвердите рост повторным замером в той же точке. Причину изменения устанавливает диагност.'
+      next: 'Начните обход с Н‑12. Сверьте нагрузку по журналу и повторите замер на той же опоре.'
     }
   };
   const decimal = value => value.toFixed(1).replace('.', ',');
@@ -1658,57 +1732,285 @@ function workspaceAnalysis() {
     </details>`;
   }
 
-  function pumpLink(key) {
+  function response(key, record) {
+    if (!record) {
+      const pump = pumps[key];
+      return { priority: key === 'n12' ? 1 : 4, title: pump.observation, action: pump.next, owner: 'Механик смены' };
+    }
+    if (record.context === 'sensor') return {
+      priority: 2, title: 'Качество замера под вопросом',
+      action: 'Проверьте канал измерения и получите достоверный замер на той же опоре.', owner: 'Специалист КИПиА'
+    };
+    if (record.context === 'load') return {
+      priority: 2, title: 'Изменилась нагрузка',
+      action: 'Сверьте режим по сменному журналу. Повторите измерение при сопоставимой нагрузке.', owner: 'Механик смены'
+    };
+    if (record.reading > reference.high) return {
+      priority: 0, title: 'Повторный замер выше обычного',
+      action: 'Передайте диагносту оба ряда показаний, точку замера и сведения о нагрузке.', owner: 'Диагност смены'
+    };
+    if (record.reading < reference.low) return {
+      priority: 2, title: 'Повторный замер ниже обычного',
+      action: 'Сверьте точку замера и установку датчика, затем повторите измерение.', owner: 'Механик и специалист КИПиА'
+    };
+    return {
+      priority: 4, title: 'Повторный замер в обычном диапазоне',
+      action: 'Внесите замер в сменный журнал и проследите за показанием на следующем обходе.', owner: 'Механик смены'
+    };
+  }
+
+  const contextNames = {
+    comparable: 'Та же точка и сопоставимая нагрузка',
+    load: 'Нагрузка изменилась',
+    sensor: 'Качество измерения под вопросом'
+  };
+  const displayReading = value => value.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+
+  function observationText(record) {
+    const value = record.reading === null ? '' : ` · ${displayReading(record.reading)} мм/с`;
+    return contextNames[record.context] + value;
+  }
+
+  function recordCheck(form, key, checks, addToJournal) {
+    if (!Object.hasOwn(pumps, key) || form.dataset.pump !== key) return false;
+    const context = form.elements.context.value;
+    if (!Object.hasOwn(contextNames, context)) return false;
+    const input = form.elements.reading;
+    const raw = context === 'sensor' ? '' : input.value.trim().replace(',', '.');
+    if ((context === 'comparable' && raw === '') || (raw !== '' && !/^\d+(?:\.\d{1,3})?$/.test(raw))) {
+      input.setCustomValidity('Введите положительное число или ноль, до трёх знаков после запятой.');
+      input.reportValidity();
+      return false;
+    }
+    const record = { context, reading: raw === '' ? null : Number(raw), note: form.elements.note.value.trim() };
+    const previous = checks[key];
+    if (previous && previous.context === context && previous.reading === record.reading && previous.note === record.note) return true;
+    checks[key] = record;
+    const decision = response(key, record);
+    addToJournal(`${pumps[key].name} · ${observationText(record)}. ${decision.title}. Следующий шаг: ${decision.action} Ответственный: ${decision.owner}.${record.note ? ' Наблюдение: ' + record.note : ''}`);
+    return true;
+  }
+
+  function updateCheckForm(form) {
+    const field = form.elements.reading;
+    const context = form.elements.context.value;
+    field.setCustomValidity('');
+    field.required = context === 'comparable';
+    field.disabled = context === 'sensor';
+    form.querySelector('[data-reading-hint]').textContent = context === 'sensor'
+      ? 'Сначала нужна проверка канала измерения.'
+      : context === 'load' ? 'Можно указать замер при другой нагрузке.' : 'Укажите значение с той же опоры.';
+  }
+
+  function pumpLink(key, record) {
     const pump = pumps[key];
+    const state = response(key, record);
     return `<a class="rc-pump-link" href="#rounds/${key}" aria-label="Открыть карточку насоса ${pump.name}">
-      <span class="rc-pump-heading"><strong>${pump.name}</strong><span class="rc-reading">${decimal(valuesAt(pump))} <small>мм/с</small></span></span>
-      <span class="rc-status">${pump.observation}</span><span class="rc-open">Открыть карточку <span aria-hidden="true">→</span></span>
+      <span class="rc-pump-heading"><strong>${pump.name}</strong><span class="rc-reading">${decimal(valuesAt(pump))} <small>мм/с в 10:00</small></span></span>
+      <span class="rc-status">${state.title}</span><span class="rc-open">Открыть карточку <span aria-hidden="true">→</span></span>
     </a>`;
   }
 
-  function comparison() {
+  function comparison(checks, stationWarning, processBrief) {
+    const keys = ['n12', 'n11'].sort((a, b) => response(a, checks[a]).priority - response(b, checks[b]).priority);
+    const key = keys[0];
+    const pump = pumps[key];
+    const record = checks[key];
+    const state = response(key, record);
+    const context = record
+      ? 'Запись после обхода · ' + observationText(record)
+      : `С ${times[0]} до ${times.at(-1)} виброскорость изменилась с ${decimal(pump.readings[0])} до ${decimal(valuesAt(pump))} мм/с.`;
     return `<div class="rc-case">
-      <div class="rc-context">${links.site}<span>Учебная смена · 06:00–10:00</span></div>
-      <header class="rc-head"><h1>Сводка перед обходом</h1>
-        <p>Оба насоса утром дали предупреждение. Сравните, как менялась вибрация, и откройте карточку агрегата, с которого начнёте обход.</p>
-      </header>
+      <div class="rc-context">${links.site}<span>Учебная смена · ${times[0]}–${times.at(-1)}</span></div>
+      <header class="rc-head"><h1>Сводка перед обходом</h1></header>
+      <div class="rc-briefs">
+        <section class="rc-brief rc-lead" data-priority="${state.priority}" aria-labelledby="shift-alert-title">
+          <p class="rc-tag">${state.priority <= 1 ? 'Предупреждение смены' : state.priority === 2 ? 'Требуется проверка' : 'Плановое наблюдение'}</p>
+          <h2 id="shift-alert-title">${pump.name} · ${state.title}</h2>
+          <p>${context} Обычный диапазон — ${normal}.</p>
+          <h3>Что сделать</h3><p class="rc-instruction">${state.action}</p>
+          <a class="btn primary" href="#rounds/${key}">Открыть замеры ${pump.name} <span aria-hidden="true">→</span></a>
+        </section>${stationWarning}
+      </div>
+      ${processBrief}
       <div class="rc-layout">
         <section class="rc-panel"><h2>Два насоса за одну смену</h2>
-          <p>При сопоставимой нагрузке обычная виброскорость опоры в этом примере составляет ${normal}.</p>
+          <p>${times.length} почасовых замеров на каждой опоре. Нагрузка сопоставима.</p>
           ${chart()}${table()}
         </section>
-        <section class="rc-side"><h2>Карточки насосов</h2><p>Последний замер в 10:00</p>
-          <div class="rc-pump-list">${Object.keys(pumps).map(pumpLink).join('')}</div>
+        <section class="rc-side"><h2>Очередь обхода</h2><p>Порядок учитывает тренд и записи проверки.</p>
+          <div class="rc-pump-list">${keys.map(id => pumpLink(id, checks[id])).join('')}</div>
         </section>
       </div>
-      <div class="rc-other"><span>В рабочем месте есть и подробный разбор предупреждения с температурой и схемой насоса.</span>${links.fullCase}</div>
     </div>`;
   }
 
-  function detail(key) {
+  function checkForm(key, record) {
+    const context = record ? record.context : 'comparable';
+    const options = Object.entries(contextNames).map(([id, name]) =>
+      `<option value="${id}"${context === id ? ' selected' : ''}>${name}</option>`).join('');
+    const number = record && record.reading !== null ? displayReading(record.reading).replace(/\s/g, '') : '';
+    return `<form id="round-check" data-pump="${key}" class="rc-check-form">
+      <label>Условия замера<select name="context">${options}</select></label>
+      <label>Повторная виброскорость, мм/с<input name="reading" type="text" inputmode="decimal" maxlength="12" value="${number}" aria-describedby="reading-hint"${context === 'comparable' ? ' required' : ''}${context === 'sensor' ? ' disabled' : ''}></label>
+      <span class="rc-hint" id="reading-hint" data-reading-hint>${context === 'sensor' ? 'Сначала нужна проверка канала измерения.' : context === 'load' ? 'Можно указать замер при другой нагрузке.' : 'Укажите значение с той же опоры.'}</span>
+      <label>Наблюдение <small>(по желанию)</small><input type="text" name="note" maxlength="240" value="${record ? esc(record.note) : ''}"></label>
+      <button class="btn primary" type="submit">${record ? 'Обновить запись' : 'Записать в журнал'}</button>
+    </form>`;
+  }
+
+  function detail(key, checks) {
     const pump = pumps[key];
+    const record = checks[key];
+    const state = response(key, record);
     return `<div class="rc-case">
       <div class="rc-context">${links.comparison}${links.site}</div>
-      <header class="rc-head"><p class="rc-kicker">Карточка насоса · Учебная смена</p><h1>Насос ${pump.name}</h1>
-        <p>${pump.observation}.</p></header>
+      <header class="rc-head"><p class="rc-kicker">Паспорт насоса · Учебная смена</p><h1>Насос ${pump.name}</h1></header>
       <div class="rc-layout">
-        <section class="rc-panel"><h2>Вибрация опоры</h2><p>Обычный диапазон для этого режима — ${normal}.</p>
+        <section class="rc-panel"><h2>Измерения до обхода</h2>
+          <p>Виброскорость опоры · ${times[0]}–${times.at(-1)} · ${pump.readings.length} из ${times.length} замеров. Обычный диапазон — ${normal}.</p>
           ${chart(key)}${table(key, true)}
         </section>
-        <aside class="rc-side"><h2>Последний замер</h2>
-          <p class="rc-last">${decimal(valuesAt(pump))} <small>мм/с</small></p><p>10:00 · виброскорость опоры</p>
-          <div class="rc-note"><h3>Что видно по показаниям</h3><p>${pump.detail}</p></div>
-          <div class="rc-note"><h3>Что проверить на обходе</h3><p>${pump.next}</p></div>
-        </aside>
+        <section class="rc-side rc-advice" aria-labelledby="reaction-title">
+          <h2 id="reaction-title">Реакция на сигнал</h2>
+          <p>${pump.detail}</p>
+          <div class="rc-note"><h3>${record ? 'После проверки' : 'Что сделать на обходе'}</h3>
+            ${record ? `<p class="rc-recorded" id="round-result" tabindex="-1">${state.title}. ${observationText(record)}.</p>` : ''}
+            <p>${state.action}</p><p class="rc-owner"><strong>Кто проверяет</strong> · ${state.owner}</p>
+          </div>
+          <details class="rc-check"${record ? '' : ' open'}><summary>${record ? 'Уточнить запись' : 'Внести результат проверки'}</summary>
+            ${checkForm(key, record)}</details>
+          <p class="rc-hint">Записи демо доступны в этой вкладке до перезагрузки. <a href="#journal">Журнал решений</a></p>
+        </section>
       </div>
       <div class="rc-other">${links.comparison}${links.fullCase}</div>
     </div>`;
   }
 
   window.RoundCase = Object.freeze({
-    chart,
-    workspace(key) { return Object.hasOwn(pumps, key) ? detail(key) : comparison(); }
+    chart, updateCheckForm, recordCheck,
+    workspace(key, checks = {}, stationWarning = '', processBrief = '') {
+      return Object.hasOwn(pumps, key) ? detail(key, checks) : comparison(checks, stationWarning, processBrief);
+    }
   });
+})();
+
+</script>
+<script data-embedded-source="process.js">
+// Independent, invented teaching data for an analyser and a soft sensor.
+(() => {
+  'use strict';
+  const unit = 'мг/м³';
+  const tolerance = 8;
+  const windows = [
+    { id: '0800', time: '08:00–08:20', estimate: 41, samples: [41, 42, 42, 43] },
+    { id: '0820', time: '08:20–08:40', estimate: 44, samples: [null, null, null, null] },
+    { id: '0840', time: '08:40–09:00', estimate: 46, samples: [55, 58, 60, 63] },
+    { id: '0900', time: '09:00–09:20', estimate: 48, samples: [52, null, null, 54] },
+    { id: '0920', time: '09:20–09:40', estimate: 42, samples: [0, 0, 0, 0] }
+  ];
+  const initial = '0840';
+  const format = number => number.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+  const criteria = {
+    missing: { title: 'Нет измерений', action: 'Проверьте время последнего пакета газоанализатора. Уточните у службы КИПиА, доступна ли связь с прибором.', owner: 'Специалист КИПиА', followup: 'Когда появятся замеры, повторите сравнение за тот же интервал.' },
+    incomplete: { title: 'Часть измерений пропущена', action: 'Проверьте пропуски в архиве прибора. Попросите службу КИПиА подтвердить, какие замеры можно восстановить.', owner: 'Специалист КИПиА', followup: 'Сверьте расчёт после получения полного набора.' },
+    zero: { title: 'Прибор передал нули', action: 'Сверьте режим линии и журнал прибора. Уточните, шла ли в это время поверка или продувка газоанализатора.', owner: 'Специалист КИПиА и оператор смены', followup: 'Зафиксируйте, относятся ли нулевые значения к рабочему режиму.' },
+    deviation: { title: 'Факт расходится с моделью', action: 'Сверьте нагрузку линии и отметки обслуживания прибора. Передайте технологу интервал и оба значения для разбора.', owner: 'Технолог смены', followup: 'Зафиксируйте, совпали ли условия измерения и расчёта.' },
+    aligned: { title: 'Факт близок к расчёту', action: 'Продолжите наблюдение на следующем интервале.', owner: 'Оператор смены', followup: 'Сохраните интервал для сравнения при таком же режиме.' }
+  };
+
+  function assess(row) {
+    const values = row.samples.filter(Number.isFinite);
+    const count = values.length;
+    const mean = count ? values.reduce((sum, n) => sum + n, 0) / count : null;
+    let kind;
+    if (!count) kind = 'missing';
+    else if (count < row.samples.length) kind = 'incomplete';
+    else if (values.every(n => n === 0)) kind = 'zero';
+    else kind = Math.abs(mean - row.estimate) > tolerance ? 'deviation' : 'aligned';
+    const comparable = kind === 'aligned' || kind === 'deviation';
+    return { kind, count, mean, delta: comparable ? mean - row.estimate : null, ...criteria[kind] };
+  }
+  const link = id => '#process/' + id;
+  const get = id => windows.find(row => row.id === id);
+  const numberWithUnit = n => `${format(n)} <small>${unit}</small>`;
+  const signed = n => (n > 0 ? '+' : '') + format(n);
+  function sampleTime(id, index) {
+    return id.slice(0, 2) + ':' + String(Number(id.slice(2)) + index * 5).padStart(2, '0');
+  }
+  function lastSampleTime(id) {
+    const throughWindow = windows.slice(0, windows.findIndex(row => row.id === id) + 1);
+    for (const row of throughWindow.reverse()) {
+      const index = row.samples.findLastIndex(Number.isFinite);
+      if (index >= 0) return sampleTime(row.id, index);
+    }
+    return 'ещё нет замеров';
+  }
+  function brief() {
+    const row = get(initial);
+    const state = assess(row);
+    return `<aside class="process-brief" aria-labelledby="process-brief-title">
+      <div><p class="rc-tag">Контроль процесса · Отдельный учебный пример</p>
+        <h2 id="process-brief-title">Газоанализатор и модель дали разные значения</h2>
+        <p>${row.time} · Прибор показал ${format(state.mean)} ${unit} SO₂, модель оценила ${row.estimate} ${unit}. Сверьте режим линии за эти 20 минут.</p></div>
+      <a class="btn" href="#process">Сравнить факт и модель <span aria-hidden="true">→</span></a>
+    </aside>`;
+  }
+  function page(id, notes, escape) {
+    const row = get(id);
+    const state = assess(row);
+    const countLabel = `${state.count} из ${row.samples.length}`;
+    const delta = state.delta === null ? '—' : signed(state.delta) + ' <small>' + unit + '</small>';
+    const mean = state.mean === null ? 'Нет замеров' : numberWithUnit(state.mean);
+    const note = notes[id] || '';
+    const deltaNote = state.delta === null ? 'Сначала нужна проверка данных' : 'Факт минус модель';
+    return `<div class="rc-case process-case">
+      <div class="rc-context"><a href="#rounds">К сводке смены</a><a href="index.html">На сайт Тензора</a></div>
+      <header class="rc-head"><p class="rc-kicker">Контроль процесса · Учебные данные</p>
+        <h1>Факт и модель</h1><p>Модель оценивает концентрацию диоксида серы (SO₂) по работе линии. Газоанализатор измеряет её независимо. Сравните результаты за одни и те же 20 минут.</p></header>
+      <nav class="process-periods" aria-label="Интервалы измерения">${windows.map(item => `<a href="${link(item.id)}"${id === item.id ? ' aria-current="true"' : ''}><strong>${item.time}</strong><span>${assess(item).title}</span></a>`).join('')}</nav>
+      <div class="rc-layout process-layout">
+        <section class="rc-panel" aria-labelledby="process-data"><p class="rc-tag">Срез за ${row.time}</p><h2 id="process-data">Концентрация SO₂</h2>
+          <dl class="process-readings">
+            <div><dt>Факт по прибору</dt><dd data-field="fact">${mean}</dd><dd class="process-caption">${state.count ? 'Среднее по полученным замерам' : 'За этот интервал данных пока нет'}</dd></div>
+            <div><dt>Расчёт модели</dt><dd data-field="estimate">${numberWithUnit(row.estimate)}</dd><dd class="process-caption">Оценка за весь интервал</dd></div>
+            <div><dt>Расхождение</dt><dd data-field="delta">${delta}</dd><dd class="process-caption">${deltaNote}</dd></div>
+          </dl>
+          <h3>Полнота измерений</h3><p>Получено <strong data-field="coverage">${countLabel}</strong>. Газоанализатор передаёт один замер в пять минут. Последняя отметка прибора к концу интервала — <strong data-field="last">${lastSampleTime(id)}</strong>.</p>
+          <details class="rc-table"><summary>Показания прибора по минутам</summary><table><caption>Концентрация SO₂, ${unit}</caption><thead><tr><th scope="col">Время</th><th scope="col">Измерение</th></tr></thead><tbody>${row.samples.map((n, i) => `<tr><th scope="row">${sampleTime(id, i)}</th><td>${n === null ? 'Нет замера' : format(n)}</td></tr>`).join('')}</tbody></table></details>
+          <p class="rc-hint">В этом примере сигнал появляется при расхождении больше ${tolerance} ${unit} по полному интервалу. Это порог сверки модели. Нулевую серию сначала проверяют по журналу прибора.</p>
+        </section>
+        <section class="rc-side rc-advice" aria-labelledby="process-reaction"><p class="rc-tag">Реакция на сигнал</p>
+          <h2 id="process-reaction" data-kind="${state.kind}">${state.title}</h2><p>${state.action}</p>
+          <p class="rc-owner"><strong>Кто проверяет</strong> · ${state.owner}</p>
+          <div class="rc-note"><h3>Что записать в журнал</h3><p>${state.followup}</p>${note ? `<p class="rc-recorded" id="process-result" tabindex="-1">Записано: ${escape(note)}</p>` : ''}
+            <form class="rc-check-form" id="process-check" data-window="${id}">
+              <label>Наблюдение по интервалу<input name="note" type="text" required maxlength="240" value="${escape(note)}"></label>
+              <button type="submit" class="btn primary">${note ? 'Обновить запись' : 'Записать в журнал'}</button>
+            </form><p class="rc-hint"><a href="#journal">Журнал решений</a> доступен в этой вкладке до перезагрузки.</p>
+          </div>
+        </section>
+      </div>
+    </div>`;
+  }
+  function record(form, id, notes, log) {
+    const row = get(id);
+    if (!row || form.dataset.window !== id) return false;
+    const input = form.elements.note;
+    const note = input.value.trim();
+    if (!note) {
+      input.setCustomValidity('Запишите, что вы проверили.');
+      input.reportValidity();
+      return false;
+    }
+    if (notes[id] !== note) {
+      const state = assess(row);
+      log(`SO₂ · ${row.time}. ${state.title}. Ответственный: ${state.owner}. Наблюдение: ${note}`);
+      notes[id] = note;
+    }
+    return true;
+  }
+  window.ProcessCase = Object.freeze({ initial, has: id => Boolean(get(id)), brief, page, record });
 })();
 
 </script>
@@ -1732,7 +2034,7 @@ const icons = {
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.info}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const assets=[{id:'ПН-01',block:'Энергоблок 1',mode:'В работе',state:'warn',v:'4,4',temp:'74',load:'81',title:'Рост вибрации и температуры',last:'25.10 · 10:00'}, {id:'ПН-02',block:'Энергоблок 1',mode:'В работе',state:'good',v:'2,2',temp:'62',load:'80',title:'Отклонений в учебном срезе нет',last:'25.10 · 10:00'}, {id:'ПН-03',block:'Энергоблок 2',mode:'В работе',state:'no',v:'—',temp:'—',load:'—',title:'Нет свежих показаний',last:'25.10 · 03:00'}, {id:'ПН-04',block:'Энергоблок 2',mode:'Резерв',state:'neutral',v:'—',temp:'—',load:'—',title:'Оценка для рабочего режима отключена',last:'25.10 · 10:00'}];
-const S={screen:'overview',roundPump:null,asset:'ПН-01',tab:'readings',filter:'all',query:'',tasks:[],taskId:null,choice:'diagnostics',drafts:{},dataSaved:false,dataFresh:false,dataChoice:'',part:'bearing',section:false,scheme:'location',schemeZoom:false,metricDetail:'vibration',metricSource:null,period:'7d',metric:'vibration',events:[],limit:'5.5',checks:{measurement:'pending',regime:'pending',inspection:'pending',diagnostics:'pending'},inspectionNote:'',economics:{...Support.defaults}};
+const S={screen:'rounds',roundPump:null,roundChecks:{},processWindow:ProcessCase.initial,processNotes:{},asset:'ПН-01',tab:'readings',filter:'all',query:'',tasks:[],taskId:null,choice:'diagnostics',drafts:{},dataSaved:false,dataFresh:false,dataChoice:'',part:'bearing',section:false,scheme:'location',schemeZoom:false,metricDetail:'vibration',metricSource:null,period:'7d',metric:'vibration',events:[],limit:'5.5',checks:{measurement:'pending',regime:'pending',inspection:'pending',diagnostics:'pending'},inspectionNote:'',economics:{...Support.defaults}};
 const main = document.getElementById('main');
 const workspaceBar = document.querySelector('.workspace-bar');
 const workspaceMenuToggle = document.getElementById('workspace-menu-toggle');
@@ -1748,6 +2050,7 @@ function nav() {
   const sections = [
     ['rounds', 'pulse', 'Перед обходом'],
     ['overview', 'grid', 'Оборудование'],
+    ['process', 'data', 'Факт и модель'],
     ['tasks', 'task', 'Задания', S.tasks.length],
     ['journal', 'clock', 'Журнал'],
     ['scheme', 'data', 'Схема станции'],
@@ -1783,13 +2086,18 @@ function notify(t){const el=document.getElementById('toast');el.textContent=t;el
 const mainSections = new Set(['overview', 'tasks', 'journal', 'scheme', 'about']);
 const pumpDetailRoutes = new Set(['pn01-analysis', 'pn01-forecast', 'pn01-bearing']);
 function go(screen, top = 0) {
+  if (screen === 'process') {
+    if (location.hash === '#process') showScreen('process', top);
+    else location.hash = 'process';
+    return;
+  }
   if (screen === 'rounds') {
     if (location.hash === '#rounds') showScreen('rounds', top);
     else location.hash = 'rounds';
     return;
   }
   const route = location.hash.slice(1);
-  if (route.startsWith('rounds') || pumpDetailRoutes.has(route) || mainSections.has(route)) {
+  if ((!route && mainSections.has(screen)) || route.startsWith('rounds') || route === 'process' || route.startsWith('process/') || pumpDetailRoutes.has(route) || mainSections.has(route)) {
     const next = mainSections.has(screen) ? '#' + screen : location.href.split('#')[0];
     if (next !== location.hash) window.history.pushState(null, '', next);
   }
@@ -1824,6 +2132,17 @@ const metricAssessment={
  inlet:{status:'В базовом диапазоне',range:'Сравнение: 1,78–1,82 МПа',action:'Учесть температуру воды и тип давления.',tone:'stable'},
  outlet:{status:'В базовом диапазоне',range:'Сравнение: 17,9–18,1 МПа',action:'Сопоставить с подачей и входным давлением.',tone:'stable'}
 };
+function stationWarningBrief() {
+  const temperature = metrics.temperature;
+  return `<section class="rc-brief rc-station" aria-labelledby="station-alert-title">
+    <p class="rc-tag">Отдельный учебный случай · W-001</p>
+    <h2 id="station-alert-title">ПН-01 · ${supportBlocked() ? 'Уточняем основание сигнала' : 'Вибрация и нагрев опоры'}</h2>
+    <p>Срез 25 октября, 10:00. Виброскорость ${assets[0].v} мм/с, температура опоры ${temperature.value} ${temperature.unit}.</p>
+    <h3>Следующая проверка</h3><p class="rc-instruction">${esc(workspaceNextCheck())}</p>
+    <a class="btn" href="#pn01-analysis">Открыть указания по ПН‑01 <span aria-hidden="true">→</span></a>
+  </section>`;
+}
+
 function priorityPanel() {
   const pump = assets[0];
   const blocked = supportBlocked();
@@ -2120,15 +2439,15 @@ function tasksPage() {
     ${btn('К оборудованию', 'nav', false, 'data-to="overview"')}</div>${list}`;
 }
 function taskPage(){const t=S.tasks.find(t=>t.id===S.taskId);return `<button class="back" data-action="nav" data-to="tasks">${icon('back')} Все задания</button><div class="heading"><div><div class="eyebrow">${t.id} · ${t.asset}</div><h1>${esc(t.title)}</h1><p class="sub">Задание создано в макете. Реальная заявка не отправлена.</p></div>${btn(icon('download')+'Скачать задание','download',true)}</div><div class="grid"><section class="card"><span class="badge ${t.result?'good':'neutral'}">${t.result?'Результат записан':'Подготовлено'}</span><dl><div class="detail-row"><dt>Оборудование</dt><dd>${t.asset} · Питательный насос</dd></div><div class="detail-row"><dt>Основание</dt><dd>${t.kind==='data'?'Нет свежих показаний':'W-001 · рост вибрации и температуры'}</dd></div><div class="detail-row"><dt>Обоснование</dt><dd>${esc(t.reason)}</dd></div>${t.context?`<div class="detail-row"><dt>Проверки при создании</dt><dd>${esc(t.context)}</dd></div>`:``}<div class="detail-row"><dt>Ответственный</dt><dd>${esc(t.owner)}</dd></div><div class="detail-row"><dt>Срок</dt><dd>${esc(t.due)}</dd></div>${t.result?`<div class="detail-row"><dt>Результат</dt><dd>${esc(t.result)}</dd></div><div class="detail-row"><dt>Комментарий</dt><dd>${esc(t.feedback)}</dd></div>`:''}</dl><div class="row">${btn('К карточке оборудования','open',false,`data-id="${t.asset}"`)}${btn('Все задания','nav',false,'data-to="tasks"')}</div><p class="kpi-note">Статус оборудования не меняется автоматически после записи результата задания.</p></section><aside class="card"><h2>Результат проверки</h2><p class="sub">Можно записать учебный исход и оставить комментарий для следующего разбора.</p><form id="result-form" novalidate style="margin-top:20px"><div id="result-error" class="error" role="alert"></div><label class="field">Исход *<select id="result" name="result"><option value="">Выберите исход</option>${(t.kind==='data'?['Канал восстановлен','Причина уточняется']:['Нужна дальнейшая диагностика','Нужно согласовать обслуживание','Отклонение не подтвердилось']).map(v=>`<option ${t.result===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="field">Что выяснили и что делать дальше *<textarea id="feedback" name="feedback" required maxlength="1200">${esc(t.feedback||'')}</textarea></label><button class="btn primary" type="submit">Записать результат</button></form></aside></div>`;}
-function journal(){return `<div class="heading"><div><div class="eyebrow">События</div><h1>Журнал решений</h1><p class="sub">Действия в текущей сессии и исходные события учебного сценария</p></div></div><div class="grid"><section class="card"><h2>Действия инженера в макете</h2><div style="margin-top:20px">${S.events.length?`<ul class="timeline">${S.events.toReversed().map(e=>`<li><time>Шаг ${e.n} текущей сессии</time><strong>${esc(e.text)}</strong></li>`).join('')}</ul>`:'<p class="sub">Записей пока нет. После создания задания или проверки данных здесь появится событие.</p>'}</div></section><section class="card"><h2 style="margin-bottom:20px">Исходные события</h2>${timeline()}</section></div>`;}
+function journal(){return `<div class="heading"><div><div class="eyebrow">События</div><h1>Журнал решений</h1><p class="sub">Действия в текущей сессии и исходные события учебного сценария</p></div></div><div class="grid"><section class="card"><h2>Действия инженера в макете</h2><div style="margin-top:20px">${S.events.length?`<ul class="timeline">${S.events.toReversed().map(e=>`<li><time>Шаг ${e.n} текущей сессии</time><strong>${esc(e.text)}</strong></li>`).join('')}</ul>`:'<p class="sub">Первая запись появится после проверки замера или создания задания.</p>'}</div></section><section class="card"><h2 style="margin-bottom:20px">Исходные события</h2>${timeline()}</section></div>`;}
 function about(){return `<div class="heading"><div><div class="eyebrow">Тензор · оборудование ТЭС</div><h1>Раннее предупреждение для инженера ТЭС</h1></div></div><section class="card about" style="max-width:950px"><h2>Что проверяем</h2><p class="sub">Понятно ли инженеру, почему насос требует внимания, какие ограничения есть у вывода и как подготовить обоснованное задание на диагностику или обслуживание.</p><h2 style="margin-top:24px">Почему питательный насос</h2><p>Это конкретное оборудование тепловой электростанции. Сценарий связывает показания подшипникового узла с решением инженера. Выбор класса оборудования пока не согласован с реальным заказчиком.</p><h2 style="margin-top:24px">Границы макета</h2><p>Показания панели, события, диапазоны и выводы вымышлены. Мнемосхемы ПДУ и ПЭН-А,Б взяты из предоставленных Елизаветой материалов предприятия от 1 марта 2022 года; их текущая актуальность не подтверждена. Здесь нет работающей модели прогноза, расчёта остаточного ресурса или физического цифрового двойника. Есть объяснимый расчёт продолжения тренда до учебной границы и калькулятор затрат. Они показывают допущения, а не доказанный срок до отказа или полученную экономию. Вероятность события модель не оценивает. Кнопки не отправляют задания и не управляют оборудованием.</p><p>Настоящий продукт потребует согласованных данных, проверки прогноза на будущих периодах и правил работы с предупреждениями.</p><p class="kpi-note">Справочно о классе оборудования: <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/boiler-feed-pump-1118674" target="_blank" rel="noopener">KSB: Boiler feed pump</a>. Этот источник не подтверждает диагноз или пороги учебного сценария.</p></section>`;}
 function log(text){S.events.push({n:S.events.length+1,text});}
 function render() {
   unmountModel();
   unmountModel = () => {};
   nav();
-  const pages = { overview, rounds: () => RoundCase.workspace(S.roundPump), metricDetail, scheme: schemePage, asset: assetPage, model: modelPage, decision, data: dataPage, tasks: tasksPage, task: taskPage, journal, about };
-  const pageFooter = S.screen === 'rounds'
+  const pages = { overview, rounds: () => RoundCase.workspace(S.roundPump, S.roundChecks, stationWarningBrief(), ProcessCase.brief()), process: () => ProcessCase.page(S.processWindow, S.processNotes, esc), metricDetail, scheme: schemePage, asset: assetPage, model: modelPage, decision, data: dataPage, tasks: tasksPage, task: taskPage, journal, about };
+  const pageFooter = S.screen === 'rounds' || S.screen === 'process'
     ? '<footer class="footer"><span>Учебная смена. Показания и диапазон подобраны для демонстрации.</span></footer>'
     : footer();
   main.innerHTML = (pages[S.screen] || overview)() + pageFooter;
@@ -2282,6 +2601,7 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener('input', ({ target }) => {
+  if (target.name === 'reading' && target.form?.id === 'round-check') target.setCustomValidity('');
   if (target.id === 'forecast-limit') {
     S.limit = target.value;
     document.getElementById('forecast-result').innerHTML = forecastResult();
@@ -2298,7 +2618,12 @@ document.addEventListener('input', ({ target }) => {
   if (target.closest('#task-form') && ['owner', 'due', 'reason'].includes(target.name)) draft()[target.name] = target.value;
 });
 
+document.addEventListener('input', ({ target }) => {
+  if (target.form?.id === 'process-check' && target.name === 'note') target.setCustomValidity('');
+});
+
 document.addEventListener('change', ({ target }) => {
+  if (target.name === 'context' && target.form?.id === 'round-check') RoundCase.updateCheckForm(target.form);
   if (target.dataset.check) {
     const key = target.dataset.check;
     const scrollPosition = scrollY;
@@ -2318,6 +2643,24 @@ document.addEventListener('change', ({ target }) => {
 });
 
 document.addEventListener('submit', (event) => {
+  if (event.target.id === 'process-check') {
+    event.preventDefault();
+    if (ProcessCase.record(event.target, S.processWindow, S.processNotes, log)) {
+      render();
+      document.getElementById('process-result')?.focus();
+      notify('Наблюдение записано в журнал этой вкладки.');
+    }
+    return;
+  }
+  if (event.target.id === 'round-check') {
+    event.preventDefault();
+    if (RoundCase.recordCheck(event.target, S.roundPump, S.roundChecks, log)) {
+      render();
+      document.getElementById('round-result')?.focus();
+      notify('Результат записан в журнал этой вкладки.');
+    }
+    return;
+  }
   if (event.target.id === 'task-form') {
     event.preventDefault();
     const current = draft();
@@ -2377,9 +2720,12 @@ document.addEventListener('submit', (event) => {
 function applyWorkspaceLocation(moveFocus) {
   const route = location.hash.slice(1);
   let screen;
-  if (route === 'rounds' || route === 'rounds/n11' || route === 'rounds/n12') {
+  if (!route || route === 'rounds' || route === 'rounds/n11' || route === 'rounds/n12') {
     S.roundPump = route.split('/')[1] || null;
     screen = 'rounds';
+  } else if (route === 'process' || (route.startsWith('process/') && ProcessCase.has(route.slice(8)))) {
+    S.processWindow = route === 'process' ? ProcessCase.initial : route.slice(8);
+    screen = 'process';
   } else if (route === 'pn01-bearing') {
     S.asset = 'ПН-01';
     S.part = 'bearing';
@@ -2390,8 +2736,8 @@ function applyWorkspaceLocation(moveFocus) {
     S.tab = 'analysis';
     screen = 'asset';
     if (route === 'pn01-forecast') workspaceDisclosures.add('signal-calculations');
-  } else if (!route || mainSections.has(route)) {
-    screen = route || 'overview';
+  } else if (mainSections.has(route)) {
+    screen = route;
   } else {
     return false;
   }

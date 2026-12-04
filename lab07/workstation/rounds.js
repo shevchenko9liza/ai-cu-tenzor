@@ -15,7 +15,7 @@
       readings: [2.4, 3.0, 3.5, 4.0, 4.4],
       observation: 'Вибрация растёт с каждым замером',
       detail: 'В 07:00 виброскорость вышла за обычный диапазон. Каждый из трёх следующих замеров оказался выше предыдущего. К 10:00 значение достигло 4,4 мм/с.',
-      next: 'Начните обход с Н‑12. Сверьте режим работы с журналом и подтвердите рост повторным замером в той же точке. Причину изменения устанавливает диагност.'
+      next: 'Начните обход с Н‑12. Сверьте нагрузку по журналу и повторите замер на той же опоре.'
     }
   };
   const decimal = value => value.toFixed(1).replace('.', ',');
@@ -66,55 +66,165 @@
     </details>`;
   }
 
-  function pumpLink(key) {
+  function response(key, record) {
+    if (!record) {
+      const pump = pumps[key];
+      return { priority: key === 'n12' ? 1 : 4, title: pump.observation, action: pump.next, owner: 'Механик смены' };
+    }
+    if (record.context === 'sensor') return {
+      priority: 2, title: 'Качество замера под вопросом',
+      action: 'Проверьте канал измерения и получите достоверный замер на той же опоре.', owner: 'Специалист КИПиА'
+    };
+    if (record.context === 'load') return {
+      priority: 2, title: 'Изменилась нагрузка',
+      action: 'Сверьте режим по сменному журналу. Повторите измерение при сопоставимой нагрузке.', owner: 'Механик смены'
+    };
+    if (record.reading > reference.high) return {
+      priority: 0, title: 'Повторный замер выше обычного',
+      action: 'Передайте диагносту оба ряда показаний, точку замера и сведения о нагрузке.', owner: 'Диагност смены'
+    };
+    if (record.reading < reference.low) return {
+      priority: 2, title: 'Повторный замер ниже обычного',
+      action: 'Сверьте точку замера и установку датчика, затем повторите измерение.', owner: 'Механик и специалист КИПиА'
+    };
+    return {
+      priority: 4, title: 'Повторный замер в обычном диапазоне',
+      action: 'Внесите замер в сменный журнал и проследите за показанием на следующем обходе.', owner: 'Механик смены'
+    };
+  }
+
+  const contextNames = {
+    comparable: 'Та же точка и сопоставимая нагрузка',
+    load: 'Нагрузка изменилась',
+    sensor: 'Качество измерения под вопросом'
+  };
+  const displayReading = value => value.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+
+  function observationText(record) {
+    const value = record.reading === null ? '' : ` · ${displayReading(record.reading)} мм/с`;
+    return contextNames[record.context] + value;
+  }
+
+  function recordCheck(form, key, checks, addToJournal) {
+    if (!Object.hasOwn(pumps, key) || form.dataset.pump !== key) return false;
+    const context = form.elements.context.value;
+    if (!Object.hasOwn(contextNames, context)) return false;
+    const input = form.elements.reading;
+    const raw = context === 'sensor' ? '' : input.value.trim().replace(',', '.');
+    if ((context === 'comparable' && raw === '') || (raw !== '' && !/^\d+(?:\.\d{1,3})?$/.test(raw))) {
+      input.setCustomValidity('Введите положительное число или ноль, до трёх знаков после запятой.');
+      input.reportValidity();
+      return false;
+    }
+    const record = { context, reading: raw === '' ? null : Number(raw), note: form.elements.note.value.trim() };
+    const previous = checks[key];
+    if (previous && previous.context === context && previous.reading === record.reading && previous.note === record.note) return true;
+    checks[key] = record;
+    const decision = response(key, record);
+    addToJournal(`${pumps[key].name} · ${observationText(record)}. ${decision.title}. Следующий шаг: ${decision.action} Ответственный: ${decision.owner}.${record.note ? ' Наблюдение: ' + record.note : ''}`);
+    return true;
+  }
+
+  function updateCheckForm(form) {
+    const field = form.elements.reading;
+    const context = form.elements.context.value;
+    field.setCustomValidity('');
+    field.required = context === 'comparable';
+    field.disabled = context === 'sensor';
+    form.querySelector('[data-reading-hint]').textContent = context === 'sensor'
+      ? 'Сначала нужна проверка канала измерения.'
+      : context === 'load' ? 'Можно указать замер при другой нагрузке.' : 'Укажите значение с той же опоры.';
+  }
+
+  function pumpLink(key, record) {
     const pump = pumps[key];
+    const state = response(key, record);
     return `<a class="rc-pump-link" href="#rounds/${key}" aria-label="Открыть карточку насоса ${pump.name}">
-      <span class="rc-pump-heading"><strong>${pump.name}</strong><span class="rc-reading">${decimal(valuesAt(pump))} <small>мм/с</small></span></span>
-      <span class="rc-status">${pump.observation}</span><span class="rc-open">Открыть карточку <span aria-hidden="true">→</span></span>
+      <span class="rc-pump-heading"><strong>${pump.name}</strong><span class="rc-reading">${decimal(valuesAt(pump))} <small>мм/с в 10:00</small></span></span>
+      <span class="rc-status">${state.title}</span><span class="rc-open">Открыть карточку <span aria-hidden="true">→</span></span>
     </a>`;
   }
 
-  function comparison() {
+  function comparison(checks, stationWarning, processBrief) {
+    const keys = ['n12', 'n11'].sort((a, b) => response(a, checks[a]).priority - response(b, checks[b]).priority);
+    const key = keys[0];
+    const pump = pumps[key];
+    const record = checks[key];
+    const state = response(key, record);
+    const context = record
+      ? 'Запись после обхода · ' + observationText(record)
+      : `С ${times[0]} до ${times.at(-1)} виброскорость изменилась с ${decimal(pump.readings[0])} до ${decimal(valuesAt(pump))} мм/с.`;
     return `<div class="rc-case">
-      <div class="rc-context">${links.site}<span>Учебная смена · 06:00–10:00</span></div>
-      <header class="rc-head"><h1>Сводка перед обходом</h1>
-        <p>Оба насоса утром дали предупреждение. Сравните, как менялась вибрация, и откройте карточку агрегата, с которого начнёте обход.</p>
-      </header>
+      <div class="rc-context">${links.site}<span>Учебная смена · ${times[0]}–${times.at(-1)}</span></div>
+      <header class="rc-head"><h1>Сводка перед обходом</h1></header>
+      <div class="rc-briefs">
+        <section class="rc-brief rc-lead" data-priority="${state.priority}" aria-labelledby="shift-alert-title">
+          <p class="rc-tag">${state.priority <= 1 ? 'Предупреждение смены' : state.priority === 2 ? 'Требуется проверка' : 'Плановое наблюдение'}</p>
+          <h2 id="shift-alert-title">${pump.name} · ${state.title}</h2>
+          <p>${context} Обычный диапазон — ${normal}.</p>
+          <h3>Что сделать</h3><p class="rc-instruction">${state.action}</p>
+          <a class="btn primary" href="#rounds/${key}">Открыть замеры ${pump.name} <span aria-hidden="true">→</span></a>
+        </section>${stationWarning}
+      </div>
+      ${processBrief}
       <div class="rc-layout">
         <section class="rc-panel"><h2>Два насоса за одну смену</h2>
-          <p>При сопоставимой нагрузке обычная виброскорость опоры в этом примере составляет ${normal}.</p>
+          <p>${times.length} почасовых замеров на каждой опоре. Нагрузка сопоставима.</p>
           ${chart()}${table()}
         </section>
-        <section class="rc-side"><h2>Карточки насосов</h2><p>Последний замер в 10:00</p>
-          <div class="rc-pump-list">${Object.keys(pumps).map(pumpLink).join('')}</div>
+        <section class="rc-side"><h2>Очередь обхода</h2><p>Порядок учитывает тренд и записи проверки.</p>
+          <div class="rc-pump-list">${keys.map(id => pumpLink(id, checks[id])).join('')}</div>
         </section>
       </div>
-      <div class="rc-other"><span>В рабочем месте есть и подробный разбор предупреждения с температурой и схемой насоса.</span>${links.fullCase}</div>
     </div>`;
   }
 
-  function detail(key) {
+  function checkForm(key, record) {
+    const context = record ? record.context : 'comparable';
+    const options = Object.entries(contextNames).map(([id, name]) =>
+      `<option value="${id}"${context === id ? ' selected' : ''}>${name}</option>`).join('');
+    const number = record && record.reading !== null ? displayReading(record.reading).replace(/\s/g, '') : '';
+    return `<form id="round-check" data-pump="${key}" class="rc-check-form">
+      <label>Условия замера<select name="context">${options}</select></label>
+      <label>Повторная виброскорость, мм/с<input name="reading" type="text" inputmode="decimal" maxlength="12" value="${number}" aria-describedby="reading-hint"${context === 'comparable' ? ' required' : ''}${context === 'sensor' ? ' disabled' : ''}></label>
+      <span class="rc-hint" id="reading-hint" data-reading-hint>${context === 'sensor' ? 'Сначала нужна проверка канала измерения.' : context === 'load' ? 'Можно указать замер при другой нагрузке.' : 'Укажите значение с той же опоры.'}</span>
+      <label>Наблюдение <small>(по желанию)</small><input type="text" name="note" maxlength="240" value="${record ? esc(record.note) : ''}"></label>
+      <button class="btn primary" type="submit">${record ? 'Обновить запись' : 'Записать в журнал'}</button>
+    </form>`;
+  }
+
+  function detail(key, checks) {
     const pump = pumps[key];
+    const record = checks[key];
+    const state = response(key, record);
     return `<div class="rc-case">
       <div class="rc-context">${links.comparison}${links.site}</div>
-      <header class="rc-head"><p class="rc-kicker">Карточка насоса · Учебная смена</p><h1>Насос ${pump.name}</h1>
-        <p>${pump.observation}.</p></header>
+      <header class="rc-head"><p class="rc-kicker">Паспорт насоса · Учебная смена</p><h1>Насос ${pump.name}</h1></header>
       <div class="rc-layout">
-        <section class="rc-panel"><h2>Вибрация опоры</h2><p>Обычный диапазон для этого режима — ${normal}.</p>
+        <section class="rc-panel"><h2>Измерения до обхода</h2>
+          <p>Виброскорость опоры · ${times[0]}–${times.at(-1)} · ${pump.readings.length} из ${times.length} замеров. Обычный диапазон — ${normal}.</p>
           ${chart(key)}${table(key, true)}
         </section>
-        <aside class="rc-side"><h2>Последний замер</h2>
-          <p class="rc-last">${decimal(valuesAt(pump))} <small>мм/с</small></p><p>10:00 · виброскорость опоры</p>
-          <div class="rc-note"><h3>Что видно по показаниям</h3><p>${pump.detail}</p></div>
-          <div class="rc-note"><h3>Что проверить на обходе</h3><p>${pump.next}</p></div>
-        </aside>
+        <section class="rc-side rc-advice" aria-labelledby="reaction-title">
+          <h2 id="reaction-title">Реакция на сигнал</h2>
+          <p>${pump.detail}</p>
+          <div class="rc-note"><h3>${record ? 'После проверки' : 'Что сделать на обходе'}</h3>
+            ${record ? `<p class="rc-recorded" id="round-result" tabindex="-1">${state.title}. ${observationText(record)}.</p>` : ''}
+            <p>${state.action}</p><p class="rc-owner"><strong>Кто проверяет</strong> · ${state.owner}</p>
+          </div>
+          <details class="rc-check"${record ? '' : ' open'}><summary>${record ? 'Уточнить запись' : 'Внести результат проверки'}</summary>
+            ${checkForm(key, record)}</details>
+          <p class="rc-hint">Записи демо доступны в этой вкладке до перезагрузки. <a href="#journal">Журнал решений</a></p>
+        </section>
       </div>
       <div class="rc-other">${links.comparison}${links.fullCase}</div>
     </div>`;
   }
 
   window.RoundCase = Object.freeze({
-    chart,
-    workspace(key) { return Object.hasOwn(pumps, key) ? detail(key) : comparison(); }
+    chart, updateCheckForm, recordCheck,
+    workspace(key, checks = {}, stationWarning = '', processBrief = '') {
+      return Object.hasOwn(pumps, key) ? detail(key, checks) : comparison(checks, stationWarning, processBrief);
+    }
   });
 })();

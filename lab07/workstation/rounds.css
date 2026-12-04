@@ -82,6 +82,42 @@
 .rc-note h3 { font-size: 1.05rem; }
 .rc-other { margin-block: var(--rc-space) .5rem; padding-block-start: 1.15rem; border-top: 1px solid #d8e0e7; }
 .rc-other > span { max-width: 52ch; }
+.rc-briefs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--rc-space);
+  margin-bottom: var(--rc-space);
+}
+.rc-brief { padding: clamp(1rem, 2vw, 1.75rem); border: 1px solid var(--border); border-radius: var(--radius); }
+.rc-lead { border-inline-start: .25rem solid var(--orange-line); }
+.rc-lead[data-priority="4"] { border-inline-start-color: var(--border-strong); }
+.rc-brief .rc-tag { margin: 0 0 .5rem; color: var(--muted); font-size: .8125rem; font-weight: 600; }
+.rc-lead:not([data-priority="4"]) .rc-tag { color: var(--orange); }
+.rc-brief h2 { font-size: clamp(1.3rem, 2.2vw, 1.875rem); }
+.rc-brief h2 + p { color: var(--muted); margin-top: .5rem; }
+.rc-brief h3 { margin-top: 1rem; }
+.rc-brief .rc-instruction { margin-top: .25rem; }
+.rc-brief .btn { margin-top: 1rem; }
+.rc-station { background: var(--pale); }
+.rc-advice p, .rc-brief p { max-width: 66ch; }
+.rc-advice .rc-owner { color: var(--ink); }
+.rc-check { border-top: 1px solid var(--border); margin-top: 1.25rem; padding-top: .75rem; }
+.rc-check summary { color: var(--blue-hover); font-weight: 600; cursor: pointer; }
+.rc-check-form { display: grid; gap: .75rem; margin-block: 1rem; }
+.rc-check-form label { display: grid; gap: .25rem; color: var(--ink); }
+.rc-check-form label small { display: contents; }
+.rc-check-form :is(input, select) { width: 100%; min-width: 0; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--border-strong); border-radius: .375rem; background: var(--paper); color: var(--ink); }
+.rc-check-form :disabled { background: var(--pale); }
+.rc-check-form .btn { justify-self: start; }
+.rc-hint { color: var(--muted); font-size: .8125rem; }
+.rc-recorded { font-weight: 600; color: var(--ink); }
+.rc-check-form label:has(small) { display: block; }
+.rc-check-form label:has(small) input { display: block; margin-top: .25rem; }
+@media (max-width: 46rem) {
+  .rc-briefs { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
 @media (min-width: 701px) and (max-width: 62rem) {
   #navigation .nav-item { padding-inline: .4rem; }
   #navigation .nav-item svg { display: none; }
