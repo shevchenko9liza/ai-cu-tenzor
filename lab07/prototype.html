@@ -1218,28 +1218,7 @@ td { border-top: 1px solid var(--border); }
   .workspace-context { justify-content: flex-start; margin: auto .5rem 0; padding-top: 2rem; }
 }
 
-/* The gas analyser and soft sensor share the engineering workspace. */
-.process-brief { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.1rem 0; margin-bottom: var(--rc-space); border-block: 1px solid var(--border); }
-.process-brief h2 { font-size: 1.2rem; }
-.process-brief .btn { flex: 0 0 auto; }
-.process-brief p:not(.rc-tag) { margin-top: .3rem; max-width: 76ch; color: var(--muted); }
-.process-brief .rc-tag, .process-case .rc-tag { color: var(--muted); font-size: .8125rem; font-weight: 580; margin: 0 0 .45rem; }
-.process-periods { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); margin: 1.5rem 0; border-top: 1px solid var(--border); }
-.process-periods a { display: grid; align-content: start; gap: .25rem; min-height: 3rem; color: var(--ink); text-decoration: none; padding: .7rem .6rem; border-bottom: 2px solid var(--border); }
-.process-periods a strong { font-variant-numeric: tabular-nums; }
-.process-periods a span { font-size: .8125rem; color: var(--muted); line-height: 1.35; }
-.process-periods a[aria-current] { border-color: var(--blue); background: #eef4fa; }
-.process-periods a:hover { background: var(--pale); }
-.process-readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1rem; margin-block: 1.3rem; }
-.process-readings > div { min-width: 0; }
-.process-readings dt { font-size: .93rem; color: var(--muted); }
-.process-readings dd { font-size: clamp(1.35rem, 2vw, 2.1rem); line-height: 1.3; font-weight: 600; margin: .22rem 0; font-variant-numeric: tabular-nums; }
-.process-readings dd small, .process-readings .process-caption { font-size: .8rem; font-weight: 450; color: var(--muted); line-height: 1.4; }
-.process-case .rc-table { margin: 1rem 0; }
-.process-case .rc-check-form { margin-top: .75rem; }
 @media (max-width: 46rem) {
-  .process-brief { display: grid; }
-  .process-brief .btn { justify-self: start; }
   .rc-layout:has(.rc-advice) { grid-template-areas: "reaction" "measurements"; }
   .rc-layout:has(.rc-advice) > .rc-advice { grid-area: reaction; }
   .rc-layout:has(.rc-advice) > .rc-panel { grid-area: measurements; }
@@ -1811,7 +1790,7 @@ function workspaceAnalysis() {
     </a>`;
   }
 
-  function comparison(checks, stationWarning, processBrief) {
+  function comparison(checks, stationWarning) {
     const keys = ['n12', 'n11'].sort((a, b) => response(a, checks[a]).priority - response(b, checks[b]).priority);
     const key = keys[0];
     const pump = pumps[key];
@@ -1829,10 +1808,10 @@ function workspaceAnalysis() {
           <h2 id="shift-alert-title">${pump.name} · ${state.title}</h2>
           <p>${context} Обычный диапазон — ${normal}.</p>
           <h3>Что сделать</h3><p class="rc-instruction">${state.action}</p>
+          <p class="rc-hint">Кто проверяет · ${state.owner}</p>
           <a class="btn primary" href="#rounds/${key}">Открыть замеры ${pump.name} <span aria-hidden="true">→</span></a>
         </section>${stationWarning}
       </div>
-      ${processBrief}
       <div class="rc-layout">
         <section class="rc-panel"><h2>Два насоса за одну смену</h2>
           <p>${times.length} почасовых замеров на каждой опоре. Нагрузка сопоставима.</p>
@@ -1889,128 +1868,10 @@ function workspaceAnalysis() {
 
   window.RoundCase = Object.freeze({
     chart, updateCheckForm, recordCheck,
-    workspace(key, checks = {}, stationWarning = '', processBrief = '') {
-      return Object.hasOwn(pumps, key) ? detail(key, checks) : comparison(checks, stationWarning, processBrief);
+    workspace(key, checks = {}, stationWarning = '') {
+      return Object.hasOwn(pumps, key) ? detail(key, checks) : comparison(checks, stationWarning);
     }
   });
-})();
-
-</script>
-<script data-embedded-source="process.js">
-// Independent, invented teaching data for an analyser and a soft sensor.
-(() => {
-  'use strict';
-  const unit = 'мг/м³';
-  const tolerance = 8;
-  const windows = [
-    { id: '0800', time: '08:00–08:20', estimate: 41, samples: [41, 42, 42, 43] },
-    { id: '0820', time: '08:20–08:40', estimate: 44, samples: [null, null, null, null] },
-    { id: '0840', time: '08:40–09:00', estimate: 46, samples: [55, 58, 60, 63] },
-    { id: '0900', time: '09:00–09:20', estimate: 48, samples: [52, null, null, 54] },
-    { id: '0920', time: '09:20–09:40', estimate: 42, samples: [0, 0, 0, 0] }
-  ];
-  const initial = '0840';
-  const format = number => number.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
-  const criteria = {
-    missing: { title: 'Нет измерений', action: 'Проверьте время последнего пакета газоанализатора. Уточните у службы КИПиА, доступна ли связь с прибором.', owner: 'Специалист КИПиА', followup: 'Когда появятся замеры, повторите сравнение за тот же интервал.' },
-    incomplete: { title: 'Часть измерений пропущена', action: 'Проверьте пропуски в архиве прибора. Попросите службу КИПиА подтвердить, какие замеры можно восстановить.', owner: 'Специалист КИПиА', followup: 'Сверьте расчёт после получения полного набора.' },
-    zero: { title: 'Прибор передал нули', action: 'Сверьте режим линии и журнал прибора. Уточните, шла ли в это время поверка или продувка газоанализатора.', owner: 'Специалист КИПиА и оператор смены', followup: 'Зафиксируйте, относятся ли нулевые значения к рабочему режиму.' },
-    deviation: { title: 'Факт расходится с моделью', action: 'Сверьте нагрузку линии и отметки обслуживания прибора. Передайте технологу интервал и оба значения для разбора.', owner: 'Технолог смены', followup: 'Зафиксируйте, совпали ли условия измерения и расчёта.' },
-    aligned: { title: 'Факт близок к расчёту', action: 'Продолжите наблюдение на следующем интервале.', owner: 'Оператор смены', followup: 'Сохраните интервал для сравнения при таком же режиме.' }
-  };
-
-  function assess(row) {
-    const values = row.samples.filter(Number.isFinite);
-    const count = values.length;
-    const mean = count ? values.reduce((sum, n) => sum + n, 0) / count : null;
-    let kind;
-    if (!count) kind = 'missing';
-    else if (count < row.samples.length) kind = 'incomplete';
-    else if (values.every(n => n === 0)) kind = 'zero';
-    else kind = Math.abs(mean - row.estimate) > tolerance ? 'deviation' : 'aligned';
-    const comparable = kind === 'aligned' || kind === 'deviation';
-    return { kind, count, mean, delta: comparable ? mean - row.estimate : null, ...criteria[kind] };
-  }
-  const link = id => '#process/' + id;
-  const get = id => windows.find(row => row.id === id);
-  const numberWithUnit = n => `${format(n)} <small>${unit}</small>`;
-  const signed = n => (n > 0 ? '+' : '') + format(n);
-  function sampleTime(id, index) {
-    return id.slice(0, 2) + ':' + String(Number(id.slice(2)) + index * 5).padStart(2, '0');
-  }
-  function lastSampleTime(id) {
-    const throughWindow = windows.slice(0, windows.findIndex(row => row.id === id) + 1);
-    for (const row of throughWindow.reverse()) {
-      const index = row.samples.findLastIndex(Number.isFinite);
-      if (index >= 0) return sampleTime(row.id, index);
-    }
-    return 'ещё нет замеров';
-  }
-  function brief() {
-    const row = get(initial);
-    const state = assess(row);
-    return `<aside class="process-brief" aria-labelledby="process-brief-title">
-      <div><p class="rc-tag">Контроль процесса · Отдельный учебный пример</p>
-        <h2 id="process-brief-title">Газоанализатор и модель дали разные значения</h2>
-        <p>${row.time} · Прибор показал ${format(state.mean)} ${unit} SO₂, модель оценила ${row.estimate} ${unit}. Сверьте режим линии за эти 20 минут.</p></div>
-      <a class="btn" href="#process">Сравнить факт и модель <span aria-hidden="true">→</span></a>
-    </aside>`;
-  }
-  function page(id, notes, escape) {
-    const row = get(id);
-    const state = assess(row);
-    const countLabel = `${state.count} из ${row.samples.length}`;
-    const delta = state.delta === null ? '—' : signed(state.delta) + ' <small>' + unit + '</small>';
-    const mean = state.mean === null ? 'Нет замеров' : numberWithUnit(state.mean);
-    const note = notes[id] || '';
-    const deltaNote = state.delta === null ? 'Сначала нужна проверка данных' : 'Факт минус модель';
-    return `<div class="rc-case process-case">
-      <div class="rc-context"><a href="#rounds">К сводке смены</a><a href="index.html">На сайт Тензора</a></div>
-      <header class="rc-head"><p class="rc-kicker">Контроль процесса · Учебные данные</p>
-        <h1>Факт и модель</h1><p>Модель оценивает концентрацию диоксида серы (SO₂) по работе линии. Газоанализатор измеряет её независимо. Сравните результаты за одни и те же 20 минут.</p></header>
-      <nav class="process-periods" aria-label="Интервалы измерения">${windows.map(item => `<a href="${link(item.id)}"${id === item.id ? ' aria-current="true"' : ''}><strong>${item.time}</strong><span>${assess(item).title}</span></a>`).join('')}</nav>
-      <div class="rc-layout process-layout">
-        <section class="rc-panel" aria-labelledby="process-data"><p class="rc-tag">Срез за ${row.time}</p><h2 id="process-data">Концентрация SO₂</h2>
-          <dl class="process-readings">
-            <div><dt>Факт по прибору</dt><dd data-field="fact">${mean}</dd><dd class="process-caption">${state.count ? 'Среднее по полученным замерам' : 'За этот интервал данных пока нет'}</dd></div>
-            <div><dt>Расчёт модели</dt><dd data-field="estimate">${numberWithUnit(row.estimate)}</dd><dd class="process-caption">Оценка за весь интервал</dd></div>
-            <div><dt>Расхождение</dt><dd data-field="delta">${delta}</dd><dd class="process-caption">${deltaNote}</dd></div>
-          </dl>
-          <h3>Полнота измерений</h3><p>Получено <strong data-field="coverage">${countLabel}</strong>. Газоанализатор передаёт один замер в пять минут. Последняя отметка прибора к концу интервала — <strong data-field="last">${lastSampleTime(id)}</strong>.</p>
-          <details class="rc-table"><summary>Показания прибора по минутам</summary><table><caption>Концентрация SO₂, ${unit}</caption><thead><tr><th scope="col">Время</th><th scope="col">Измерение</th></tr></thead><tbody>${row.samples.map((n, i) => `<tr><th scope="row">${sampleTime(id, i)}</th><td>${n === null ? 'Нет замера' : format(n)}</td></tr>`).join('')}</tbody></table></details>
-          <p class="rc-hint">В этом примере сигнал появляется при расхождении больше ${tolerance} ${unit} по полному интервалу. Это порог сверки модели. Нулевую серию сначала проверяют по журналу прибора.</p>
-        </section>
-        <section class="rc-side rc-advice" aria-labelledby="process-reaction"><p class="rc-tag">Реакция на сигнал</p>
-          <h2 id="process-reaction" data-kind="${state.kind}">${state.title}</h2><p>${state.action}</p>
-          <p class="rc-owner"><strong>Кто проверяет</strong> · ${state.owner}</p>
-          <div class="rc-note"><h3>Что записать в журнал</h3><p>${state.followup}</p>${note ? `<p class="rc-recorded" id="process-result" tabindex="-1">Записано: ${escape(note)}</p>` : ''}
-            <form class="rc-check-form" id="process-check" data-window="${id}">
-              <label>Наблюдение по интервалу<input name="note" type="text" required maxlength="240" value="${escape(note)}"></label>
-              <button type="submit" class="btn primary">${note ? 'Обновить запись' : 'Записать в журнал'}</button>
-            </form><p class="rc-hint"><a href="#journal">Журнал решений</a> доступен в этой вкладке до перезагрузки.</p>
-          </div>
-        </section>
-      </div>
-    </div>`;
-  }
-  function record(form, id, notes, log) {
-    const row = get(id);
-    if (!row || form.dataset.window !== id) return false;
-    const input = form.elements.note;
-    const note = input.value.trim();
-    if (!note) {
-      input.setCustomValidity('Запишите, что вы проверили.');
-      input.reportValidity();
-      return false;
-    }
-    if (notes[id] !== note) {
-      const state = assess(row);
-      log(`SO₂ · ${row.time}. ${state.title}. Ответственный: ${state.owner}. Наблюдение: ${note}`);
-      notes[id] = note;
-    }
-    return true;
-  }
-  window.ProcessCase = Object.freeze({ initial, has: id => Boolean(get(id)), brief, page, record });
 })();
 
 </script>
@@ -2034,7 +1895,7 @@ const icons = {
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.info}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const assets=[{id:'ПН-01',block:'Энергоблок 1',mode:'В работе',state:'warn',v:'4,4',temp:'74',load:'81',title:'Рост вибрации и температуры',last:'25.10 · 10:00'}, {id:'ПН-02',block:'Энергоблок 1',mode:'В работе',state:'good',v:'2,2',temp:'62',load:'80',title:'Отклонений в учебном срезе нет',last:'25.10 · 10:00'}, {id:'ПН-03',block:'Энергоблок 2',mode:'В работе',state:'no',v:'—',temp:'—',load:'—',title:'Нет свежих показаний',last:'25.10 · 03:00'}, {id:'ПН-04',block:'Энергоблок 2',mode:'Резерв',state:'neutral',v:'—',temp:'—',load:'—',title:'Оценка для рабочего режима отключена',last:'25.10 · 10:00'}];
-const S={screen:'rounds',roundPump:null,roundChecks:{},processWindow:ProcessCase.initial,processNotes:{},asset:'ПН-01',tab:'readings',filter:'all',query:'',tasks:[],taskId:null,choice:'diagnostics',drafts:{},dataSaved:false,dataFresh:false,dataChoice:'',part:'bearing',section:false,scheme:'location',schemeZoom:false,metricDetail:'vibration',metricSource:null,period:'7d',metric:'vibration',events:[],limit:'5.5',checks:{measurement:'pending',regime:'pending',inspection:'pending',diagnostics:'pending'},inspectionNote:'',economics:{...Support.defaults}};
+const S={screen:'rounds',roundPump:null,roundChecks:{},asset:'ПН-01',tab:'readings',filter:'all',query:'',tasks:[],taskId:null,choice:'diagnostics',drafts:{},dataSaved:false,dataFresh:false,dataChoice:'',part:'bearing',section:false,scheme:'location',schemeZoom:false,metricDetail:'vibration',metricSource:null,period:'7d',metric:'vibration',events:[],limit:'5.5',checks:{measurement:'pending',regime:'pending',inspection:'pending',diagnostics:'pending'},inspectionNote:'',economics:{...Support.defaults}};
 const main = document.getElementById('main');
 const workspaceBar = document.querySelector('.workspace-bar');
 const workspaceMenuToggle = document.getElementById('workspace-menu-toggle');
@@ -2050,7 +1911,6 @@ function nav() {
   const sections = [
     ['rounds', 'pulse', 'Перед обходом'],
     ['overview', 'grid', 'Оборудование'],
-    ['process', 'data', 'Факт и модель'],
     ['tasks', 'task', 'Задания', S.tasks.length],
     ['journal', 'clock', 'Журнал'],
     ['scheme', 'data', 'Схема станции'],
@@ -2086,18 +1946,13 @@ function notify(t){const el=document.getElementById('toast');el.textContent=t;el
 const mainSections = new Set(['overview', 'tasks', 'journal', 'scheme', 'about']);
 const pumpDetailRoutes = new Set(['pn01-analysis', 'pn01-forecast', 'pn01-bearing']);
 function go(screen, top = 0) {
-  if (screen === 'process') {
-    if (location.hash === '#process') showScreen('process', top);
-    else location.hash = 'process';
-    return;
-  }
   if (screen === 'rounds') {
     if (location.hash === '#rounds') showScreen('rounds', top);
     else location.hash = 'rounds';
     return;
   }
   const route = location.hash.slice(1);
-  if ((!route && mainSections.has(screen)) || route.startsWith('rounds') || route === 'process' || route.startsWith('process/') || pumpDetailRoutes.has(route) || mainSections.has(route)) {
+  if ((!route && mainSections.has(screen)) || route.startsWith('rounds') || pumpDetailRoutes.has(route) || mainSections.has(route)) {
     const next = mainSections.has(screen) ? '#' + screen : location.href.split('#')[0];
     if (next !== location.hash) window.history.pushState(null, '', next);
   }
@@ -2446,8 +2301,8 @@ function render() {
   unmountModel();
   unmountModel = () => {};
   nav();
-  const pages = { overview, rounds: () => RoundCase.workspace(S.roundPump, S.roundChecks, stationWarningBrief(), ProcessCase.brief()), process: () => ProcessCase.page(S.processWindow, S.processNotes, esc), metricDetail, scheme: schemePage, asset: assetPage, model: modelPage, decision, data: dataPage, tasks: tasksPage, task: taskPage, journal, about };
-  const pageFooter = S.screen === 'rounds' || S.screen === 'process'
+  const pages = { overview, rounds: () => RoundCase.workspace(S.roundPump, S.roundChecks, stationWarningBrief()), metricDetail, scheme: schemePage, asset: assetPage, model: modelPage, decision, data: dataPage, tasks: tasksPage, task: taskPage, journal, about };
+  const pageFooter = S.screen === 'rounds'
     ? '<footer class="footer"><span>Учебная смена. Показания и диапазон подобраны для демонстрации.</span></footer>'
     : footer();
   main.innerHTML = (pages[S.screen] || overview)() + pageFooter;
@@ -2618,10 +2473,6 @@ document.addEventListener('input', ({ target }) => {
   if (target.closest('#task-form') && ['owner', 'due', 'reason'].includes(target.name)) draft()[target.name] = target.value;
 });
 
-document.addEventListener('input', ({ target }) => {
-  if (target.form?.id === 'process-check' && target.name === 'note') target.setCustomValidity('');
-});
-
 document.addEventListener('change', ({ target }) => {
   if (target.name === 'context' && target.form?.id === 'round-check') RoundCase.updateCheckForm(target.form);
   if (target.dataset.check) {
@@ -2643,15 +2494,6 @@ document.addEventListener('change', ({ target }) => {
 });
 
 document.addEventListener('submit', (event) => {
-  if (event.target.id === 'process-check') {
-    event.preventDefault();
-    if (ProcessCase.record(event.target, S.processWindow, S.processNotes, log)) {
-      render();
-      document.getElementById('process-result')?.focus();
-      notify('Наблюдение записано в журнал этой вкладки.');
-    }
-    return;
-  }
   if (event.target.id === 'round-check') {
     event.preventDefault();
     if (RoundCase.recordCheck(event.target, S.roundPump, S.roundChecks, log)) {
@@ -2718,14 +2560,16 @@ document.addEventListener('submit', (event) => {
 });
 
 function applyWorkspaceLocation(moveFocus) {
-  const route = location.hash.slice(1);
+  let route = location.hash.slice(1);
+  // Previously shared process links now open the shift overview.
+  if (route === 'process' || route.startsWith('process/')) {
+    route = 'rounds';
+    history.replaceState(null, '', '#rounds');
+  }
   let screen;
   if (!route || route === 'rounds' || route === 'rounds/n11' || route === 'rounds/n12') {
     S.roundPump = route.split('/')[1] || null;
     screen = 'rounds';
-  } else if (route === 'process' || (route.startsWith('process/') && ProcessCase.has(route.slice(8)))) {
-    S.processWindow = route === 'process' ? ProcessCase.initial : route.slice(8);
-    screen = 'process';
   } else if (route === 'pn01-bearing') {
     S.asset = 'ПН-01';
     S.part = 'bearing';

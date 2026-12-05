@@ -145,7 +145,7 @@
     </a>`;
   }
 
-  function comparison(checks, stationWarning, processBrief) {
+  function comparison(checks, stationWarning) {
     const keys = ['n12', 'n11'].sort((a, b) => response(a, checks[a]).priority - response(b, checks[b]).priority);
     const key = keys[0];
     const pump = pumps[key];
@@ -163,10 +163,10 @@
           <h2 id="shift-alert-title">${pump.name} · ${state.title}</h2>
           <p>${context} Обычный диапазон — ${normal}.</p>
           <h3>Что сделать</h3><p class="rc-instruction">${state.action}</p>
+          <p class="rc-hint">Кто проверяет · ${state.owner}</p>
           <a class="btn primary" href="#rounds/${key}">Открыть замеры ${pump.name} <span aria-hidden="true">→</span></a>
         </section>${stationWarning}
       </div>
-      ${processBrief}
       <div class="rc-layout">
         <section class="rc-panel"><h2>Два насоса за одну смену</h2>
           <p>${times.length} почасовых замеров на каждой опоре. Нагрузка сопоставима.</p>
@@ -223,8 +223,8 @@
 
   window.RoundCase = Object.freeze({
     chart, updateCheckForm, recordCheck,
-    workspace(key, checks = {}, stationWarning = '', processBrief = '') {
-      return Object.hasOwn(pumps, key) ? detail(key, checks) : comparison(checks, stationWarning, processBrief);
+    workspace(key, checks = {}, stationWarning = '') {
+      return Object.hasOwn(pumps, key) ? detail(key, checks) : comparison(checks, stationWarning);
     }
   });
 })();
